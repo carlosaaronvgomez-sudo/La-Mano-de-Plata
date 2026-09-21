@@ -114,7 +114,7 @@ const guias = {
   TBC: 'https://wowtbc.gg/bis-list/combat-rogue/',
   LK: 'https://wowtbc.gg/wotlk/bis-list/combat-rogue/'
   },
-  'pica-asesi': {
+  'pica-asesinato': {
   TBC: 'https://wowtbc.gg/bis-list/assassination-rogue/',
   LK: 'https://wowtbc.gg/wotlk/bis-list/assassination-rogue/'
   },
