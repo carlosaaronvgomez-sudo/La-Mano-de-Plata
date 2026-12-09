@@ -138,15 +138,18 @@ client.on('messageCreate', message => {
     return message.reply('Grupo de WhatsApp:\nhttps://chat.whatsapp.com/FCFLJO3FkHZGkrtYPNCTfG?s=cl&p=a&iam=2');
   }
 
-  const comando = msg.replace('!', '');
+// DETECTAR COMANDOS
+if (!msg.startsWith('!')) return;
 
-  if (!guias[comando]) return;
+const comando = msg.slice(1).trim();
+
+if (!guias[comando]) return;
 
  const guia = guias[comando];
 let respuesta = '';
 
-if (guia.Classic) {
-  respuesta += `**World of Warcraft Classic:**\n<${guia.Classic}>\n\n`;
+if (guia.Forever) {
+  respuesta += `**World of Warcraft Forever:**\n<${guia.Classic}>\n\n`;
 }
 
 if (guia['Classic Opcion 1']) {
@@ -157,15 +160,7 @@ if (guia['Classic Opcion 2']) {
   respuesta += `**World of Warcraft Classic - Opción 2:**\n<${guia['Classic Opcion 2']}>\n\n`;
 }
 
-if (guia.TBC) {
-  respuesta += `**World of Warcraft: The Burning Crusade:**\n<${guia.TBC}>\n\n`;
-}
-
-if (guia.LK) {
-  respuesta += `**World of Warcraft: Wrath of the Lich King:**\n<${guia.LK}>\n\n`;
-}
-
-  respuesta += '**Ten en cuenta que el enlace es solo una referencia del equipo (Pre-BiS/BiS); ajústalo según la fase y tu progreso.**';
+  respuesta += '**Ten en cuenta que el enlace es solo una referencia del equipo (Pre-BiS); ajústalo según la fase y tu progreso.**';
 
   message.reply(respuesta);
 });
