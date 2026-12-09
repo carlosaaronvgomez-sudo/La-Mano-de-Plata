@@ -71,6 +71,7 @@ const guias = {
   'Bestias': 'https://www.zockify.com/forever/bis/?class=hunter&spec=beast-mastery&faction=alliance&phase=pre-raid',
   'Supervivencia': 'https://www.zockify.com/forever/bis/?class=hunter&spec=survival&faction=alliance&phase=pre-raid',
   'Mele': 'https://www.zockify.com/forever/bis/?class=hunter&spec=melee&faction=alliance&phase=pre-raid'
+  }
   };  
 // 🔹 UN SOLO EVENTO
 client.on('messageCreate', message => {
@@ -96,23 +97,19 @@ const comando = msg.slice(1).trim();
 if (!guias[comando]) return;
 
 const guia = guias[comando];
-let respuesta = '';
 
-if (guia.Forever) {
-  respuesta += `**World of Warcraft Forever:**\n<${guia.Classic}>\n\n`;
+let nombreClase = comando.charAt(0).toUpperCase() + comando.slice(1);
+
+let respuesta = `**Guías de ${nombreClase} – WoW Forever:**\n\n`;
+
+for (const [especializacion, url] of Object.entries(guia)) {
+  respuesta += `**${especializacion}:**\n<${url}>\n\n`;
 }
 
-if (guia['Classic Opcion 1']) {
-  respuesta += `**World of Warcraft Classic - Opción 1:**\n<${guia['Classic Opcion 1']}>\n\n`;
-}
+respuesta += '**Ten en cuenta que los enlaces son una referencia del equipo Pre-BiS; ajústalos según la fase y tu progreso.**';
 
-if (guia['Classic Opcion 2']) {
-  respuesta += `**World of Warcraft Classic - Opción 2:**\n<${guia['Classic Opcion 2']}>\n\n`;
-}
+return message.reply(respuesta);
 
-  respuesta += '**Ten en cuenta que el enlace es solo una referencia del equipo (Pre-BiS); ajústalo según la fase y tu progreso.**';
-
-  message.reply(respuesta);
 });
 
 // LOGIN
