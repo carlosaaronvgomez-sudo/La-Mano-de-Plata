@@ -202,7 +202,7 @@ client.on('messageCreate', message => {
 
   // COMANDO WSP
   if (msg === '!wsp') {
-    return message.reply('Grupo de WhatsApp:\nhttps://chat.whatsapp.com/F0NvVPFr6FBFQqPyVZNCMk');
+    return message.reply('Grupo de WhatsApp:\nhttps://chat.whatsapp.com/FCFLJO3FkHZGkrtYPNCTfG?s=cl&p=a&iam=2');
   }
 
   const comando = msg.replace('!', '');
