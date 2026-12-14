@@ -106,7 +106,7 @@ for (const [especializacion, url] of Object.entries(guia)) {
   respuesta += `**${especializacion}:**\n<${url}>\n\n`;
 }
 
-respuesta += '**Ten en cuenta que los enlaces son una referencia del equipo Pre-BiS; ajústalos según la fase y tu progreso.**';
+respuesta += '**Los enlaces sirven como referencia del equipo Pre-BiS. Ten en cuenta la fase actual y tu progreso al elegir las piezas que necesitas.**';
 
 return message.reply(respuesta);
 
